@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
-from sqlalchemy.orm import Session
+
 from fastapi import HTTPException
+from sqlalchemy.orm import Session
 
 from src.models.appointment import Appointment
 from src.models.doctor import Doctor

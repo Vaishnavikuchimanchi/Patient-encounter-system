@@ -10,8 +10,8 @@ def test_create_valid_appointment(client):
             "patient_id": 1,
             "doctor_id": 1,
             "start_time": start_time.isoformat(),
-            "duration_minutes": 30
-        }
+            "duration_minutes": 30,
+        },
     )
     assert response.status_code == 201
     assert response.json()["duration_minutes"] == 30
@@ -26,8 +26,8 @@ def test_reject_past_appointment(client):
             "patient_id": 1,
             "doctor_id": 1,
             "start_time": past_time.isoformat(),
-            "duration_minutes": 30
-        }
+            "duration_minutes": 30,
+        },
     )
     assert response.status_code == 400
 
@@ -41,8 +41,8 @@ def test_reject_timezone_naive_datetime(client):
             "patient_id": 1,
             "doctor_id": 1,
             "start_time": naive_time,
-            "duration_minutes": 30
-        }
+            "duration_minutes": 30,
+        },
     )
     assert response.status_code == 422
 
@@ -56,8 +56,8 @@ def test_reject_invalid_duration(client):
             "patient_id": 1,
             "doctor_id": 1,
             "start_time": start_time.isoformat(),
-            "duration_minutes": 5
-        }
+            "duration_minutes": 5,
+        },
     )
     assert response.status_code == 422
 
@@ -71,8 +71,8 @@ def test_prevent_overlapping_appointments(client):
             "patient_id": 1,
             "doctor_id": 1,
             "start_time": start_time.isoformat(),
-            "duration_minutes": 60
-        }
+            "duration_minutes": 60,
+        },
     )
     assert r1.status_code == 201
 
@@ -82,8 +82,8 @@ def test_prevent_overlapping_appointments(client):
             "patient_id": 1,
             "doctor_id": 1,
             "start_time": (start_time + timedelta(minutes=30)).isoformat(),
-            "duration_minutes": 30
-        }
+            "duration_minutes": 30,
+        },
     )
     assert r2.status_code == 409
 

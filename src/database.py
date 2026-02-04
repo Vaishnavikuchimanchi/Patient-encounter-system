@@ -1,20 +1,28 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+# src/database.py
+from sqlalchemy import create_engine, event
+from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = (
-    "mysql+pymysql://mongouhd_evernorth:"
-    "U*dgQkKRuEHe@cp-15.webhostbox.net:3306/"
-    "mongouhd_evernorth"
-)
+# SQLite database (file-based)
+DATABASE_URL = "sqlite:///./mems.db"
 
 engine = create_engine(
     DATABASE_URL,
-    pool_pre_ping=True,
-    pool_recycle=3600
+    connect_args={"check_same_thread": False},  # required for SQLite + multiple threads
+    echo=False,
 )
 
-SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
+
+# Enable foreign keys for SQLite
+@event.listens_for(engine, "connect")
+def set_sqlite_pragma(dbapi_connection, connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
+
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
 
 def get_db():
     db = SessionLocal()
@@ -22,3 +30,13 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+# Auto-create tables (optional: helpful for local dev)
+def init_db():
+
+    Base.metadata.create_all(bind=engine)
+
+
+if __name__ == "__main__":
+    init_db()

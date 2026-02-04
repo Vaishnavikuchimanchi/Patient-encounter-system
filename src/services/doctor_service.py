@@ -1,8 +1,8 @@
-from sqlalchemy.orm import Session
 from fastapi import HTTPException
+from sqlalchemy.orm import Session
 
-from src.models.doctor import Doctor as Doctor
 from src.models.appointment import Appointment as Appointment
+from src.models.doctor import Doctor as Doctor
 
 
 def create_doctor(db: Session, data):

@@ -2,7 +2,8 @@ fastapi>=0.110
 uvicorn[standard]>=0.27
 
 sqlalchemy>=2.0
-pymysql>=1.1
+# Remove PyMySQL since we won't use MySQL anymore
+# pymysql>=1.1
 
 pydantic>=2.6
 
