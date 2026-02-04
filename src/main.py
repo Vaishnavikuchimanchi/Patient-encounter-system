@@ -1,5 +1,5 @@
 # src/main.py
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi import Depends, FastAPI, Query
 from sqlalchemy.orm import Session
@@ -92,7 +92,10 @@ def list_appointments_api(
     query = db.query(Appointment)
     if doctor_id is not None:
         query = query.filter(Appointment.doctor_id == doctor_id)
-    query = query.filter(Appointment.start_time.cast(date) == date_)
+    query = query.filter(
+        Appointment.start_time >= date_,
+        Appointment.start_time < date_ + timedelta(days=1),
+    )
     return query.all()
 
 

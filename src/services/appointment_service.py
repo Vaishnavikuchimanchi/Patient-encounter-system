@@ -32,9 +32,9 @@ def create_appointment(db: Session, data):
     )
 
     if overlapping:
-        raise HTTPException(status_code=409, detail="Overlapping appointment")
+        raise HTTPException(status_code=409, detail="overlap appointment")
 
-    appt = Appointment(**data.dict())
+    appt = Appointment(**data.model_dump())
     db.add(appt)
     db.commit()
     db.refresh(appt)
